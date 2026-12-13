@@ -51,7 +51,7 @@ test('uploads, protects, compares, cleans and downloads a synthetic image', asyn
   await expect(workspace.getByText('Choose image', { exact: true })).toBeVisible();
   await page.getByRole('navigation').getByRole('link', { name: 'Protection Lab' }).click();
   await page.getByText('Compare the test images').click();
-  await expect(page.locator('#lab').getByAltText('DiffVax output')).toBeVisible();
+  await expect(page.locator('#lab').getByAltText('DiffVax output', { exact: true })).toBeVisible();
   await page.getByText('See the controlled inpainting result').click();
   await expect(page.getByText('Edit from DiffVax output', { exact: true })).toBeVisible();
   await expect((await page.request.get('/lab/editing.json')).ok()).toBe(true);
@@ -61,6 +61,9 @@ test('uploads, protects, compares, cleans and downloads a synthetic image', asyn
   await expect(page).toHaveURL(/#method/);
   await page.getByRole('link', { name: 'The Making of VEIL' }).click();
   await expect(page).toHaveURL(/#making/);
+  const video = await page.request.get('/making-media/desktop-workspace.mp4', { headers: { Range: 'bytes=0-15' } });
+  expect(video.status()).toBe(206);
+  await expect(page.locator('#making video')).toBeVisible();
   await page.getByRole('link', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/#settings/);
   const largeType = page.getByRole('button', { name: 'Larger text' });

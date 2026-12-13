@@ -18,7 +18,9 @@ const phone = options.includes('--phone');
 const tlsIndex = options.indexOf('--https');
 const tls = tlsIndex === -1 ? [] : options.slice(tlsIndex + 1, tlsIndex + 3);
 const url = (address) => (tls.length ? 'https://' : 'http://') + address + ':' + port;
-const addresses = Object.values(networkInterfaces()).flat().filter(item => item?.family === 'IPv4' && !item.internal);
+const addresses = Object.entries(networkInterfaces()).flatMap(([name, entries]) =>
+  (entries ?? []).filter(item => item.family === 'IPv4' && !item.internal).map(item => ({ name, address: item.address }))
+);
 
 function run(program, args) {
   const result = spawnSync(program, args, { stdio: 'inherit' });
@@ -69,7 +71,7 @@ async function host() {
     console.log('Local URL: ' + url('127.0.0.1'));
     if (phone) {
       for (const address of addresses) {
-        console.log('Phone URL (' + address.address + '): ' + url(address.address));
+        console.log('Phone URL (' + address.name + '): ' + url(address.address));
         run(python, ['-m', 'tools.qr', url(address.address)]);
       }
       console.log(addresses.length ? 'Connect your phone to the same network.' : 'No LAN IPv4 address detected.');
@@ -110,11 +112,13 @@ try {
     console.log('Build: ' + (existsSync('dist/index.html') ? 'present' : 'run npm run build'));
     console.log('Checkpoint: ' + (verifyModel() ? 'SHA-256 verified' : 'run npm run setup'));
     console.log('LAN: ' + (addresses.map(item => item.address).join(', ') || 'no IPv4 interface'));
-    console.log('Port ' + port + ': ' + (await portFree('127.0.0.1') ? 'available' : 'in use'));
+    let responding = false;
     try {
       const response = await fetch(url('127.0.0.1') + '/api/health', { signal: AbortSignal.timeout(1000) });
+      responding = true;
       console.log('Server health: ' + (response.ok ? 'responding' : response.status));
     } catch { console.log('Server health: offline'); }
+    console.log('Port ' + port + ': ' + (responding || !await portFree('127.0.0.1') ? 'in use' : 'available'));
     if (existsSync(python)) {
       run(python, ['--version']);
       run(python, ['-m', 'pip', 'check']);

@@ -1,0 +1,7 @@
+# Testing
+
+Run `npm run test` and `npm run build`, then `npx playwright install chromium` and `npm run test:e2e`. Python tests cover format handling, malformed inputs, size and pixel limits, orientation, transparency, metadata, metrics, real model output, and API rejection and limits. Playwright exercises genuine inference and downloads on desktop and an emulated Pixel 7. It checks the shell reloads offline without caching API responses. Physical-device PWA installation requires a separate check.
+
+Final automated coverage includes 11 Python tests and 8 desktop/mobile Playwright cases, TypeScript checking, Biome lint and a production build. The installer was rerun successfully with the project-local virtual environment and pinned checkout. npm reported no known dependency advisories after the Vite and esbuild updates. The first captured Windows phone-mode check surfaced a cp1252 terminal QR error. The UTF-8 fix produced a valid QR in the terminal and loopback health was verified. Direct probes to the detected LAN addresses timed out from the development environment. Physical phone connectivity and installation require a test on the intended network.
+
+Latest validation includes ranged playback delivery for the real making-of clip and confirms that small inputs preserve their output dimensions. The CLI serves a fixed allowlist of public making-of assets. It does not serve the raw recordings directory.

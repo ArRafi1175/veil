@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,800
+VEIL's workspace opens on the local host.
+
+2
+00:00:02,800 --> 00:00:08,100
+The same inpainting request produced a blue mug from both inputs.
+
+3
+00:00:08,100 --> 00:00:11,366
+The Lab publishes the editor version, prompt, seed and measurements.

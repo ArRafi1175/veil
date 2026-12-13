@@ -8,6 +8,7 @@ from time import monotonic, perf_counter
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
 
@@ -53,6 +54,22 @@ def health(request: Request):
             "revision": REVISION, "sha256": CHECKSUM, "engine": "DiffVax"}
 
 
+@app.get("/making-media/{asset}")
+def making_media(asset: str):
+    files = {
+        "desktop-workspace.mp4": ("development/edited/desktop-workspace.mp4", "video/mp4"),
+        "desktop-workspace.vtt": ("captions/desktop-workspace.vtt", "text/vtt"),
+        "desktop-result.png": ("screenshots/desktop-result.png", "image/png"),
+    }
+    if asset not in files:
+        raise HTTPException(404)
+    relative, media_type = files[asset]
+    path = ROOT / "media" / relative
+    if not path.is_file():
+        raise HTTPException(404)
+    return FileResponse(path, media_type=media_type)
+
+
 def process(raw, action, engine):
     image, metadata = decode(raw)
     if action == "inspect":
@@ -61,9 +78,9 @@ def process(raw, action, engine):
         return Response(png(image), media_type="image/png")
     if image.mode == "RGBA":
         raise ValueError("Protection currently requires an opaque image. Metadata cleaning supports transparency.")
-    if min(image.size) * 512 < max(image.size) * 7:
+    if min(image.size) < 7 or min(image.size) * 512 < max(image.size) * 7:
         raise ValueError("The image is too narrow for the protection workspace.")
-    fitted = ImageOps.contain(image, (512, 512), Image.Resampling.LANCZOS)
+    fitted = image if max(image.size) <= 512 else ImageOps.contain(image, (512, 512), Image.Resampling.LANCZOS)
     if min(fitted.size) < 7:
         raise ValueError("The image is too narrow for the protection workspace.")
     x, y = (512 - fitted.width) // 2, (512 - fitted.height) // 2

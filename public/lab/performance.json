@@ -1,0 +1,57 @@
+{
+  "device": "cpu",
+  "description": "Single synthetic fixture resized at each input size; one warm run per row, no HTTP transport.",
+  "initialisation_seconds": 0.0869,
+  "process_rss_before_model_mib": 227.6,
+  "process_rss_sampled_peak_mib": 1353.5,
+  "rows": [
+    {
+      "input_dimensions": [
+        256,
+        256
+      ],
+      "output_dimensions": [
+        256,
+        256
+      ],
+      "pipeline_seconds": 2.9919,
+      "inference_seconds": 2.956
+    },
+    {
+      "input_dimensions": [
+        512,
+        512
+      ],
+      "output_dimensions": [
+        512,
+        512
+      ],
+      "pipeline_seconds": 3.3283,
+      "inference_seconds": 3.142
+    },
+    {
+      "input_dimensions": [
+        1920,
+        1080
+      ],
+      "output_dimensions": [
+        512,
+        288
+      ],
+      "pipeline_seconds": 3.2346,
+      "inference_seconds": 3.049
+    },
+    {
+      "input_dimensions": [
+        4000,
+        3000
+      ],
+      "output_dimensions": [
+        512,
+        384
+      ],
+      "pipeline_seconds": 3.6115,
+      "inference_seconds": 3.062
+    }
+  ]
+}

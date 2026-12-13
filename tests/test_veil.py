@@ -88,6 +88,7 @@ def test_http_pipeline(monkeypatch):
             result = client.post("/api/protect", content=fixture(), headers=HEADERS)
             assert result.status_code == 200
             assert "ssim" in result.headers["x-veil-metrics"]
+            assert result.headers["x-veil-size"] == "24x16"
         monkeypatch.setattr("veil.server.MAX_BYTES", 8)
         assert client.post("/api/inspect", content=fixture(), headers=HEADERS).status_code == 413
         app.state.busy = True
