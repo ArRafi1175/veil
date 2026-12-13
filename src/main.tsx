@@ -13,7 +13,12 @@ type Inspection = {
 	height: number;
 	metadata: Record<string, boolean>;
 };
-type Metrics = { ssim: number; psnr: number | null; mae: number };
+type Metrics = {
+	ssim: number;
+	psnr: number | null;
+	mae: number;
+	changed_pixel_fraction?: number;
+};
 type Engine = { ready: boolean; device: string | null; revision: string };
 type Result = {
 	bytes: number;
@@ -376,11 +381,11 @@ function App() {
 		}
 	}
 
-	async function process(action: "protect" | "clean") {
+	async function process(action: "protect" | "clean" | "reference") {
 		if (!file) return;
 		const controller = new AbortController();
 		active.current = controller;
-		setBusy(action === "protect" ? "Running DiffVax…" : "Preparing clean PNG…");
+		setBusy(action === "protect" ? "Running DiffVax…" : "Preparing PNG…");
 		setError("");
 		try {
 			const response = await send(action, file, controller.signal);
@@ -401,7 +406,7 @@ function App() {
 				const url = URL.createObjectURL(data);
 				const link = document.createElement("a");
 				link.href = url;
-				link.download = `${name}.clean.png`;
+				link.download = `${name}.${action}.png`;
 				link.click();
 				window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 			}
@@ -602,6 +607,14 @@ function App() {
 										These scores compare pixel appearance at the output size.
 										Editing resistance is evaluated separately.
 									</p>
+									{result.metrics.changed_pixel_fraction === 0 ? (
+										<p className="error">DiffVax made no change to the exported RGB pixels.</p>
+									) : result.metrics.changed_pixel_fraction !== undefined && (
+										<p>
+											DiffVax changed {(result.metrics.changed_pixel_fraction * 100).toFixed(2)}%
+											of pixels at the output size.
+										</p>
+									)}
 									{result.metrics.ssim < 0.9 && (
 										<p className="error">
 											The structural similarity score is below 0.90. Inspect the
@@ -615,6 +628,11 @@ function App() {
 									>
 										Download PNG
 									</a>
+									<details>
+										<summary>Test in an AI editor</summary>
+										<p>Use the same prompt on the two PNGs in separate edits. The control PNG uses the same dimensions and colour processing, without DiffVax.</p>
+										<button type="button" disabled={!!busy} onClick={() => void process("reference")}>Download control PNG</button>
+									</details>
 								</>
 							)}
 							{info && (

@@ -83,6 +83,8 @@ def process(raw, action, engine):
     fitted = image if max(image.size) <= 512 else ImageOps.contain(image, (512, 512), Image.Resampling.LANCZOS)
     if min(fitted.size) < 7:
         raise ValueError("The image is too narrow for the protection workspace.")
+    if action == "reference":
+        return Response(png(fitted), media_type="image/png")
     x, y = (512 - fitted.width) // 2, (512 - fitted.height) // 2
     box = (x, y, x + fitted.width, y + fitted.height)
     padded = Image.new("RGB", (512, 512))
@@ -99,7 +101,7 @@ def process(raw, action, engine):
 
 @app.post("/api/{action}")
 async def image_action(action: str, request: Request):
-    if action not in ("inspect", "clean", "protect"):
+    if action not in ("inspect", "clean", "protect", "reference"):
         raise HTTPException(404)
     origin = request.headers.get("origin")
     if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":

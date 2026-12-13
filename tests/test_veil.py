@@ -52,10 +52,11 @@ def test_orientation_metadata_colour_and_transparency():
 
 def test_quality():
     image = Image.new("RGB", (12, 12))
-    assert quality(image, image) == {"ssim": 1.0, "psnr": None, "mae": 0.0}
+    assert quality(image, image) == {"ssim": 1.0, "psnr": None, "mae": 0.0, "changed_pixel_fraction": 0.0}
     modified = Image.fromarray(np.full((12, 12, 3), 10, dtype=np.uint8))
     assert quality(image, modified)["mae"] == 10.0
     assert quality(image, modified)["ssim"] < 1
+    assert quality(image, modified)["changed_pixel_fraction"] == 1.0
     with pytest.raises(ValueError):
         quality(image, Image.new("RGB", (6, 6)))
 
@@ -84,6 +85,11 @@ def test_http_pipeline(monkeypatch):
         assert response.headers["cache-control"] == "no-store"
         with Image.open(BytesIO(response.content)) as image:
             assert image.size == (24, 16)
+        reference = client.post("/api/reference", content=fixture(size=(640, 320)), headers=HEADERS)
+        assert reference.status_code == 200
+        with Image.open(BytesIO(reference.content)) as image:
+            assert image.size == (512, 256)
+            assert image.getpixel((0, 0)) == (0, 0, 0)
         if health.json()["ready"]:
             result = client.post("/api/protect", content=fixture(), headers=HEADERS)
             assert result.status_code == 200

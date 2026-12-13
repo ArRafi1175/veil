@@ -55,4 +55,5 @@ def quality(original, protected):
         "ssim": float(structural_similarity(a, b, channel_axis=-1, data_range=255)),
         "psnr": float(10 * np.log10(255 ** 2 / mse)) if mse else None,
         "mae": float(np.mean(np.abs(difference))),
+        "changed_pixel_fraction": float(np.mean(np.any(difference != 0, axis=-1))),
     }

@@ -38,6 +38,10 @@ test('uploads, protects, compares, cleans and downloads a synthetic image', asyn
   const protectedDownload = page.waitForEvent('download');
   await workspace.getByRole('link', { name: 'Download PNG' }).click();
   expect((await protectedDownload).suggestedFilename()).toBe('original.veil.png');
+  await workspace.getByText('Test in an AI editor', { exact: true }).click();
+  const referenceDownload = page.waitForEvent('download');
+  await workspace.getByRole('button', { name: 'Download control PNG' }).click();
+  expect((await referenceDownload).suggestedFilename()).toBe('original.reference.png');
   await workspace.getByText('Review and clean metadata').click();
   await expect(workspace.getByText(/GPS coordinates/)).toBeVisible();
   const cleanDownload = page.waitForEvent('download');
