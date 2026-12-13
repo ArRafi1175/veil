@@ -562,14 +562,18 @@ function App() {
 								px and exported as PNG. Outputs omit embedded metadata,
 								including possible copyright and provenance data.
 							</p>
-							<p><a href="#lab">See the test where the edit still worked.</a></p>
+							<p>
+								<strong>Gemini replaced the background in both versions in our test.</strong>{" "}
+								Treat this as an experiment when deciding what to share.
+							</p>
+							<p><a href="#lab">See the editing results.</a></p>
 							<button
 								type="button"
 								className="primary"
 								disabled={!file || !engine?.ready || !!busy}
 								onClick={() => void process("protect")}
 							>
-								Apply protection
+								Run DiffVax experiment
 							</button>
 							{busy && (
 								<p role="status" className="status">

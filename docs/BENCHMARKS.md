@@ -1,5 +1,11 @@
 # Benchmarks
 
+## Gemini and checkpoint follow-up
+
+In a manual Gemini run, the same flower-garden background prompt succeeded on both the original and the VEIL PNG. These were independent chats, with an uncontrolled seed. The original and the VEIL PNG differed in format or preprocessing as well as pixel changes. The outcome shows that VEIL did not stop this edit. Private images and account outputs are excluded.
+
+VEIL's model uses stored batch-normalization statistics via PyTorch evaluation mode. The upstream demo loads the network in its default training mode, which uses statistics from the current image. Isolating that setting with VEIL's same whole-image input and PNG conversion increased synthetic-fixture MAE from 0.005 to 12.405 and reduced SSIM from 0.99989 to 0.85328. This variant introduced substantially greater pixel changes and was left out of the application. Its Gemini resistance was not established.
+
 ## First local proof
 
 - Windows 11, Intel Core i7-14650HX, 15.7 GiB RAM, Python 3.13, PyTorch 2.9.1 CPU.

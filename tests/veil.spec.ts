@@ -16,7 +16,7 @@ test('uploads, protects, compares, cleans and downloads a synthetic image', asyn
   await expect(page.getByRole('alert')).toContainText('damaged');
   await picker.setInputFiles('public/lab/original.png');
   await expect(workspace.getByAltText('Original', { exact: true })).toBeVisible();
-  await workspace.getByRole('button', { name: 'Apply protection' }).click();
+  await workspace.getByRole('button', { name: 'Run DiffVax experiment' }).click();
   await expect(workspace.getByText('Running DiffVax')).toBeVisible();
   await expect(workspace.getByText('SSIM')).toBeVisible();
   const slider = workspace.getByRole('slider');
@@ -116,7 +116,7 @@ test('accepts a dropped image and surfaces processing errors', async ({ page }) 
   await page.route('**/api/protect', route => route.fulfill({
     status: 503, json: { detail: 'Test fixture: model unavailable.' },
   }));
-  await page.getByRole('button', { name: 'Apply protection' }).click();
+  await page.getByRole('button', { name: 'Run DiffVax experiment' }).click();
   await expect(page.getByRole('alert')).toHaveText('Test fixture: model unavailable.');
 });
 
