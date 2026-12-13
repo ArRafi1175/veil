@@ -1,0 +1,30 @@
+{
+  "scope": "Pixel differences after applying the same export to both images. This cannot establish editing resistance.",
+  "results": {
+    "PNG lossless": {
+      "ssim": 0.9998858261411973,
+      "psnr": 66.1068651478995,
+      "mae": 0.005161285400390625
+    },
+    "JPEG quality 90": {
+      "ssim": 0.9998691051096974,
+      "psnr": 65.41926724305917,
+      "mae": 0.0072949728928506374
+    },
+    "WebP quality 85": {
+      "ssim": 0.9994452233894907,
+      "psnr": 59.0871906098802,
+      "mae": 0.037217456847429276
+    },
+    "256px downsample": {
+      "ssim": 0.999893264698383,
+      "psnr": 67.04076314780961,
+      "mae": 0.0023244221229106188
+    },
+    "Screenshot-like 384px resampling and PNG": {
+      "ssim": 0.9998814392530478,
+      "psnr": 66.17817623757888,
+      "mae": 0.006092212628573179
+    }
+  }
+}

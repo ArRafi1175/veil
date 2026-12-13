@@ -1,0 +1,15 @@
+.venv/
+.research/
+.pip-cache/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+playwright-report/
+test-results/
+.env
+*.key
+*.pem
+media/development/raw/
+outputs/
+.npm-cache/
