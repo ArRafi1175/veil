@@ -1,0 +1,29 @@
+{
+  "editor": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+  "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+  "editor_weights_sha256": {
+    "safety_checker/model.fp16.safetensors": "08902f19b1cfebd7c989f152fc0507bef6898c706a91d666509383122324b511",
+    "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+    "unet/diffusion_pytorch_model.fp16.safetensors": "24b788b4a777748377cc20364eea4ae113c8c42f4468c16bc8c02fdae5492af9",
+    "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+  },
+  "licence": "CreativeML Open RAIL-M",
+  "scheduler": "DDIMScheduler",
+  "prompt": "a cobalt blue ceramic coffee mug, stylized digital illustration, on a dark green table",
+  "seed": 29,
+  "steps": 12,
+  "strength": 1.0,
+  "guidance_scale": 7.5,
+  "device": "cpu",
+  "editing_seconds": [
+    136.392,
+    51.57
+  ],
+  "difference_between_edits": {
+    "ssim": 0.8465088039376841,
+    "psnr": 16.793525515985333,
+    "mae": 12.542235374450684
+  },
+  "masked_region_mae": 42.973453521728516,
+  "interpretation": "Pixel differences between outputs are not a measure of prompt compliance. This is one synthetic illustration and one seed."
+}

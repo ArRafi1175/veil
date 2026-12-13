@@ -1,0 +1,31 @@
+{
+  "name": "veil",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node tools/cli.mjs setup",
+    "dev": "node tools/cli.mjs dev",
+    "build": "tsc --noEmit && vite build && node tools/version-shell.mjs",
+    "lint": "tsc --noEmit && biome lint src",
+    "host": "node tools/cli.mjs host",
+    "doctor": "node tools/cli.mjs doctor",
+    "test": "node tools/cli.mjs test",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.8",
+    "@playwright/test": "1.61.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
+  }
+}
